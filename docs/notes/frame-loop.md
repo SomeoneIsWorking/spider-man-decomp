@@ -37,3 +37,14 @@ five seconds under the boot loads.
 `Movie_play` keeps `Movie_playing` (gp+0x690, 0x800B4E84) set while it runs. `Movie_fetchSector` (0x8002B3CC) sets
 `Movie_ended` (gp+0x68C, 0x800B4E80) when the fetched frame number reaches the movie's last (gp+0x6B4); the player
 then stops after that frame and runs its own teardown.
+
+## Shell overlay
+
+Main loads `shell.bin` through `Overlay_load` (0x8001B990), which links a descriptor per loaded overlay at
+`[gp+0x5C8]` (0x800B4DBC): +4 the code base in the heap, +8 the name hash `FUN_8005F180` gives (`shell` is
+0xBA6D4D02), +0x2C the next descriptor. The legal screen is shell + 0x17EEC: it shows its still
+(`FUN_80014D54(1, still, 240)`), waits `Field_wait(240)` (returning to shell + 0x17F48) with no pad check, then
+shows the next still.
+
+The level cover screens (`L?COV.rle`, `FUN_80010080` through `FUN_800101CC`) show their still and poll `Pad_read`
+for up to 300 fields, ending at the first press flag (0x800A4ED5 or 0x800A4E25).
