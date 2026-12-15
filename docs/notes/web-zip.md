@@ -44,3 +44,21 @@ psx-spider-man `titles/spiderman1/web_zip.cpp`: R1 pressed while crawling a wall
 wall and holds stick-up through `Player_readStick`, with `Body_move`'s velocity six times the crawl
 along the wall's up tangent (78 units per frame, under the edge probe's reach). The crawl's own
 collision, transitions, script locks and climb-over end it.
+
+## Enter Electro (SLUS_013.78)
+The same engine. Matched by instruction shape against the routines above (calls and immediates aside):
+`Player_update` 0x80045C30, `Player_readStick` 0x800528CC, `Body_move` 0x8003CAB4, `Ray_begin` 0x8007F2D4,
+`Ray_cast` 0x800818F4, `Player_zipLine` 0x80055F40, `Zip_validate` 0x80058148, `Heap_allocZeroed`
+0x80062B64, `WebLine_init` 0x80024EC4, `Web_fire` 0x8005B8D8, `WebLine_aim` 0x80024FFC, `WebLine_release`
+0x80025448, `Object_partPosition` 0x800803FC; the player record pointer is `Player_list` 0x800C21F4. `Pad_read`
+0x80076730 is Spider-Man 1's word for word and reads the analog pair while the pad reports 0x73; the pad
+record's button and stick offsets are unchanged.
+
+The player record grew: velocity +0x48, surface normal +0x8C, `Player_zipLine` blockers +0x944, +0xFD8,
++0x560, wall frame +0x93C, on-wall +0xC08, line kind +0x95C, pad record +0xF90, firing +0xF94, control lock
++0xFA8, state +0xFAC, line +0x1000; the stick bytes are +0xFBD/+0xFBE. `Player_zipLine` first clears +0x1084,
+allocates a 0x120-byte line, and clears its halfwords +0xDC (a web kind 0..3 that `WebLine_aim` picks its colour
+and splat by) and +0xE6 where Spider-Man 1 copies the player's tint word. `Ray_begin` writes up to
++0x90, so the ray is 0x94 bytes. The wall band constants (-0xA28, 0xD48) and the crawl factor 0x1A are the same.
+Both titles' `Player_update` has the same sites that call `WebLine_release` and clear the line pointer; in
+both, the line the mod fires is released that way on the next frame, so the line is drawn but not re-aimed.
