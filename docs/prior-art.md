@@ -13,3 +13,9 @@ Other work on Spider-Man USA `SLUS_008.75` (SHA-256 `d2270e35581ba083d9441166e9a
 | kusbakisiyt/spider-man-2000-tr-en-de-localization | https://github.com/kusbakisiyt/spider-man-2000-tr-en-de-localization | translation patches and subtitle launcher | MIT | Spider-Man (2000) PS1; not checked | copy with attribution: text locations | | 2026-08-02 |
 
 Not found (2026-11-13): no decomp, splat config, symbol map, Ghidra/IDA database or decomp.dev entry for either game in any region; no widescreen or 60 fps cheat code for the original discs. Searched GitHub repositories ("spider-man psx", "spiderman ps1", "enter electro", "spider-man recomp", "spiderman decomp", serials) and the web.
+
+Wall crawl and zip (2026-12-15): no PSX mod or cheat changes crawl speed or zips along a wall. GameShark
+codes touch only health, invulnerability (`800B4F6C`) and webbing (`D0048C42 AE03` / `80048C42 2400`,
+inside `Web_spend` 0x80048BB4). The controls (GameFAQs guide by Almar): R1 zip line, R2+X web swing, L1
+web target, triangle web attacks. A wall-run web-zip boost exists only as Nexus mods for the 2018
+Marvel's Spider-Man, not this game.
