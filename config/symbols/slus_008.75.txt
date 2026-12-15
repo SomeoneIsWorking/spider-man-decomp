@@ -175,3 +175,5 @@ Quat_multiply = 0x8006C3CC; // type:func
 Quat_toMatrix = 0x8006C64C; // type:func
 Camera_created = 0x800B5830;
 Camera_list = 0x800B5834;
+Iris_draw = 0x80060CF8; // type:func
+Screen_exitTint = 0x800604CC; // type:func

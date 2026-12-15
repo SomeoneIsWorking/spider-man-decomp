@@ -64,3 +64,5 @@ WebLine_release = 0x80025448; // type:func
 Object_partPosition = 0x800803FC; // type:func
 Pad_read = 0x80076730; // type:func
 Player_list = 0x800C21F4;
+Iris_draw = 0x8006B888; // type:func
+Screen_exitTint = 0x8006B058; // type:func

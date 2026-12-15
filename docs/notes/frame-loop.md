@@ -48,3 +48,18 @@ shows the next still.
 
 The level cover screens (`L?COV.rle`, `FUN_80010080` through `FUN_800101CC`) show their still and poll `Pad_read`
 for up to 300 fields, ending at the first press flag (0x800A4ED5 or 0x800A4E25).
+
+## Enter Electro
+
+`Game_loop` 0x80031D40 is the same loop: `Field_spin(1)` (0x80069154, `Field_counter` gp+0xCD0, 0x800C2434) at
+0x80031E6C is the idle wait and returns to 0x80031E74; `Field_spin(1)` at 0x80031E8C, before `DrawSync(1)` and
+`submitFrame`, is the frame wait and returns to 0x80031E94. A frame lasts `max(2, K + 1)` fields, 30 fps.
+
+## Level exit
+
+`Screen_exitTint` (SM1 0x800604CC, EE 0x8006B058, the same instructions) reads the drawn buffer back one row at a
+time (`StoreImage` of 512x1), rewrites each pixel as blue-grey (red and green `(r + g + b) * 0x155 >> 11`, blue
+`(r + g + b) * 0x555 >> 12`) and loads it back (`LoadImage`), 240 rows, then sets the frozen-screen flags (EE
+0x800A710C, 0x800A7094). `Iris_draw` (SM1 0x80060CF8, EE 0x8006B888, radius gp+0xCA0 / gp+0xD08) closes the spider iris
+over it: while the radius is below 0x100 it links four black F4 panels (left x 0..256-r, right 512..256+r, top and
+bottom between them) and the emblem from the shape table (SM1 0x800A4C14/0x800A4CF4, EE 0x800B27E8/0x800B28C8).
