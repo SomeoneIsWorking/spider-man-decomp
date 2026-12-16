@@ -19,6 +19,20 @@ disc/SLUS_013.78     Spider-Man 2: Enter Electro
 
 Each config carries the file's SHA-1 and splat refuses a mismatch.
 
+## Progress
+
+Counted by re-harness's `tools/decomp_progress.py` over the split: C is functions written in matched C, by count and by code bytes; named is functions the symbol map names; noted is functions a doc under `docs/` describes.
+
+<!-- progress -->
+| image | functions | C | C (bytes) | named | noted |
+|---|---:|---:|---:|---:|---:|
+| slus_008.75 | 1659 | 0.0 % | 0.0 % | 6.4 % | 9.3 % |
+| slus_013.78 | 1755 | 0.0 % | 0.0 % | 2.8 % | 3.7 % |
+| **all** | **3414** | **0.0 %** | **0.0 %** | **4.6 %** | **6.4 %** |
+
+As of 2026-12-16.
+<!-- /progress -->
+
 ## Split
 
 ```
