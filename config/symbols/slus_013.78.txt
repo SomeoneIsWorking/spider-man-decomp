@@ -66,3 +66,7 @@ Pad_read = 0x80076730; // type:func
 Player_list = 0x800C21F4;
 Iris_draw = 0x8006B888; // type:func
 Screen_exitTint = 0x8006B058; // type:func
+LoadImage = 0x8008E2F4; // type:func
+StoreImage = 0x8008E354; // type:func
+Screen_exitTintReadReturn = 0x8006B154; // type:label
+Screen_exitTintWriteReturn = 0x8006B260; // type:label

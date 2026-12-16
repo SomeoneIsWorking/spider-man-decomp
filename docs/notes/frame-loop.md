@@ -58,8 +58,8 @@ for up to 300 fields, ending at the first press flag (0x800A4ED5 or 0x800A4E25).
 ## Level exit
 
 `Screen_exitTint` (SM1 0x800604CC, EE 0x8006B058, the same instructions) reads the drawn buffer back one row at a
-time (`StoreImage` of 512x1), rewrites each pixel as blue-grey (red and green `(r + g + b) * 0x155 >> 11`, blue
-`(r + g + b) * 0x555 >> 12`) and loads it back (`LoadImage`), 240 rows, then sets the frozen-screen flags (EE
+time (`StoreImage` of 512x1, SM1 0x80081CB0 returning to 0x800605C8, EE 0x8008E354 to 0x8006B154), rewrites each pixel as blue-grey (red and green `(r + g + b) * 0x155 >> 11`, blue
+`(r + g + b) * 0x555 >> 12`) and loads it back (`LoadImage`, SM1 0x80081C50 returning to 0x800606D4, EE 0x8008E2F4 to 0x8006B260), 240 rows, then sets the frozen-screen flags (EE
 0x800A710C, 0x800A7094). `Iris_draw` (SM1 0x80060CF8, EE 0x8006B888, radius gp+0xCA0 / gp+0xD08) closes the spider iris
 over it: while the radius is below 0x100 it links four black F4 panels (left x 0..256-r, right 512..256+r, top and
 bottom between them) and the emblem from the shape table (SM1 0x800A4C14/0x800A4CF4, EE 0x800B27E8/0x800B28C8).
