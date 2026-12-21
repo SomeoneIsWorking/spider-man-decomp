@@ -56,6 +56,8 @@ Read from the code 2026-12-22, not watched in play.
 - `0x8004FC60` takes a surface as a swing anchor when it is not a floor (normal y under 0xD49), 0x200 to 0x1000 units
   away, without flag bit 2, with +0x8FC clear, and the line to it rises less than about 45 degrees. So an aimed R2 zips
   only to a surface nearer than 0x200, or steeply above, and swings from the rest.
+- On a wall: crawling (state 0x10 with +0xBC4 set) tries neither R1 nor R2. Clinging still (state 1) tries both: R1
+  along the wall's normal, wall to wall; R2 along the facing direction, so up a bare wall it hits nothing.
 - L2 zips nothing in this build: its press toggles bit 0 of +0x580 in costume 5 only (`0x800B5280`), and held it turns
   the camera to the object at +0xF90.
 
