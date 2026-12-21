@@ -53,6 +53,9 @@ Read from the code 2026-12-22, not watched in play.
   `Zip_validate` within 0x800 units starts the zip (0x40000).
 - `Zip_validate` wants the point more than 0x40 units off the player's own surface, so none of these can run along the
   wall he is on.
+- `0x8004FC60` takes a surface as a swing anchor when it is not a floor (normal y under 0xD49), 0x200 to 0x1000 units
+  away, without flag bit 2, with +0x8FC clear, and the line to it rises less than about 45 degrees. So an aimed R2 zips
+  only to a surface nearer than 0x200, or steeply above, and swings from the rest.
 - L2 zips nothing in this build: its press toggles bit 0 of +0x580 in costume 5 only (`0x800B5280`), and held it turns
   the camera to the object at +0xF90.
 
