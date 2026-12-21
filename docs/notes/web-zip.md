@@ -39,6 +39,23 @@ normal, so it never climbs a wall. The airborne line: `Heap_allocZeroed` 0x80058
 &normal) moves the ends; `WebLine_release` 0x80021B88 lets it go and the owner clears +0xF8C. The hand is
 `Object_partPosition` 0x80073E18(&out, player, 2).
 
+## Forward and aimed zips
+Read from the code 2026-12-22, not watched in play.
+
+- R2 (`0x8004E370`) looks for a swing anchor. Where the player code tries it with none found, `Player_zipLine` (R1) is
+  tried next, then `0x8004E01C`: R2 again, one ray 0x800 units forward and slightly along the facing normal, which
+  enters the zip state 0x40000 on a hit that passes `Zip_validate`. That is a zip to the wall ahead.
+- Holding L1 (+0x40) for 0x10 frame units starts the targeting mode (`0x800500B0`; +0x900 set; `0x80050388` leaves it
+  on release). There the stick turns the view, and a press of R2 (jump in kid mode) sets +0x544.
+- `0x80050450` runs the targeting mode: a ray from the view, the hit kept at +0xEDC and its normal at +0xEBC, the
+  marker's colour at +0xF04 (0x202080 nothing usable, 0x208020 usable, 0x802020 an object). With +0x544 set and the player
+  idle (+0xF3C == 1) a surface that takes a swing (`0x8004FC60`) starts one (0x100); one that only passes
+  `Zip_validate` within 0x800 units starts the zip (0x40000).
+- `Zip_validate` wants the point more than 0x40 units off the player's own surface, so none of these can run along the
+  wall he is on.
+- L2 zips nothing in this build: its press toggles bit 0 of +0x580 in costume 5 only (`0x800B5280`), and held it turns
+  the camera to the object at +0xF90.
+
 ## The web zip mod
 psx-spider-man `titles/spiderman1/web_zip.cpp`: R1 pressed while crawling a wall fires that line up the
 wall and holds stick-up through `Player_readStick`, with `Body_move`'s velocity six times the crawl
