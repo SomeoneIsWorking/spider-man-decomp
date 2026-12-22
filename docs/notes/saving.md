@@ -35,6 +35,12 @@ end (shell + 0x18038), and entry 1, the save list (shell + 0x16090). `Overlay_ca
   leaves the shell; main starts the level the menu named (shell + 0x8230: the first level with the lowest
   completion count).
 
+Every text the title shows is an entry of one table of string pointers, 279 from 0x80097760 ("game over"). The save
+list's messages are entries 38..76, one text per line, drawn by `Text_draw` 0x80019A90(x, y, text, ...). Its states
+(shell + 0x16228 up) show the check for 10 updates, then wait for the card's event. Entry 54, "memory card", is both the
+last line of "do not remove memory card" and the title of the load and save page. The main menu's own item is two lines,
+"memory" in the shell (shell + 0x1B63C) and entry 111, "card".
+
 ## The stage-boundary prompt
 
 Main mode 3 (a level change) bumps the finished level's completion count and, when gp+0x74C is zero or the level
@@ -72,6 +78,9 @@ from the shell's code base (0x80150300 in the traced load; psxport decomp manife
   `Record_apply` FUN_8007873C, `Costume_set` 0x8004E4B0(0x800C2908 table, costume + 1), then shell + 0xC124.
 - Front end (entry 0, shell + 0x11F00): its first `Costume_set` returns to shell + 0x11F80; the main menu opens on
   item 2, CONTINUE, when `Game_inProgress` is set.
+
+Its text table is 209 entries from 0x800A382C, in the same order with "now loading" added at 26, so the save list's
+messages are entries 39..77. The main menu's "memory" is at shell + 0x147F4 and "card" is entry 113.
 
 ## The stage-boundary prompt
 

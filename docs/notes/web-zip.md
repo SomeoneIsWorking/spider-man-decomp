@@ -61,11 +61,29 @@ Read from the code 2026-12-22, not watched in play.
 - L2 zips nothing in this build: its press toggles bit 0 of +0x580 in costume 5 only (`0x800B5280`), and held it turns
   the camera to the object at +0xF90.
 
+## The zip state
+State 0x40000 in `Player_update`. Its callers write the target +0xEDC (three words), the target's normal +0xEBC (three
+words), the start +0x55C, +0x90C (1 when aimed), clear the turn word +0xF14, and set the animation.
+
+- From the ground or a wall it opens with the start animation (0xFA on the ground, 0x104 on a wall). When that ends
+  (+0x13E) it fires the line at the target and sets animation 0x10E. An airborne zip fires at once and starts 0x10E at
+  frame 0xD.
+- Past frame 0xC of 0x10E it releases the line, clears the on-wall word +0xBC4 and flies: every frame the velocity is
+  0xF0 along the line to the target.
+- He has arrived when he is past the target's plane (the vector from the target to him has a negative dot product with
+  the normal) or nearer than 0x80 units. He is then put at the target plus the normal times the radius +0xFCC, takes the
+  target's normal, turns away from the start and plays 0x110. On a wall he faces along the way he flew when that runs
+  along the wall.
+- Jump (+0x101) drops him out of it, and so does a collision older than five frames.
+
+The targeting mode's press word +0x544 is only taken while the view neither moves in (+0xDD0) nor out (+0xE00) and
++0xF84 is clear.
+
 ## The web zip mod
-psx-spider-man `titles/spiderman1/web_zip.cpp`: R1 pressed while crawling a wall fires that line up the
-wall and holds stick-up through `Player_readStick`, with `Body_move`'s velocity six times the crawl
-along the wall's up tangent (78 units per frame, under the edge probe's reach). The crawl's own
-collision, transitions, script locks and climb-over end it.
+psx-spider-man `game/runtime/web_zip.cpp`, both titles. R2 pressed on a wall, crawling or still, starts this state up the
+wall. R1 pressed in the targeting mode sets +0x544 and, for that update, `Swing_validate` answers no and `Zip_validate`
+answers for the whole 0x1000 of the aim ray. A target on his own wall, which `Zip_validate` refuses, is flown to at his
+own distance off the wall and swapped for the point on the wall at the end.
 
 ## Enter Electro (SLUS_013.78)
 The same engine. Matched by instruction shape against the routines above (calls and immediates aside):
@@ -82,5 +100,10 @@ The player record grew: velocity +0x48, surface normal +0x8C, `Player_zipLine` b
 allocates a 0x120-byte line, and clears its halfwords +0xDC (a web kind 0..3 that `WebLine_aim` picks its colour
 and splat by) and +0xE6 where Spider-Man 1 copies the player's tint word. `Ray_begin` writes up to
 +0x90, so the ray is 0x94 bytes. The wall band constants (-0xA28, 0xD48) and the crawl factor 0x1A are the same.
-Both titles' `Player_update` has the same sites that call `WebLine_release` and clear the line pointer; in
-both, the line the mod fires is released that way on the next frame, so the line is drawn but not re-aimed.
+
+The rest matches the same way: `Player_zipAhead` 0x80056208, `Player_swing` 0x80056554, `Swing_validate` 0x8005827C, the
+targeting mode's `Aim_begin` 0x800587C8, `Aim_end` 0x80058AC8 and `Aim_update` 0x8005914C, `Anim_set` 0x8005F820. Player
+words, Spider-Man 1 to Enter Electro: animation +0x126 to +0x10E, its frame +0x124 to +0x10C, its end +0x13E to +0x126,
+target +0xEDC to +0xF40, target normal +0xEBC to +0xF20, start +0x55C to +0x578, aimed +0x90C to +0x950, turn +0xF14 to
++0xF78, radius +0xFCC to +0x1044, press +0x544 to +0x55C, view in +0xDD0 to +0xE1C, view out +0xE00 to +0xE4C, web object
++0xF84 to +0xFF8, marker colour +0xF04 to +0xF68. The zip's animation numbers are the same.
