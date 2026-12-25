@@ -42,3 +42,8 @@ A scripted camera eases to a place over a set time, or snaps there: its one-shot
 (SM1 +0x2BC, EE +0x2A4) at 0 writes the wanted orientation over the unshaken one and over +0x204 / +0x1EC, the one `Camera_steer`
 eases from. After a normal update that word still holds the orientation the last one ended on, up to sign (`Quat_slerp` negates its
 start in place), so any other value says the game cut. The modes that snap are EE 0x8007DFA8, 0x8007E0F4 and 0x8007E394.
+
+The behaviour mode says where the eye comes from. Modes 4, 5, 7 and (EE only) 0x14 place it at its own words (SM1 +0x24C, EE +0x234),
+at once or over the time left. In every other mode `Camera_steer` (EE 0x8007C448) hangs it off the followed point by the unshaken
+orientation. So when a script lets the camera go, the eye is at Spider-Man in one update while the orientation only begins to ease:
+a cut that the orientation words do not show.
