@@ -230,3 +230,7 @@ Split_fillFirst = 0x8007D4A0; // type:func
 Split_fillSecond = 0x8007D4E8; // type:func
 Split_sealTriangle = 0x8007D57C; // type:func
 Split_sealQuad = 0x8007D5C0; // type:func
+Clip_faces = 0x80077EC8; // type:func
+Clip_write = 0x80079334; // type:func
+Clip_writeTriangle = 0x80079574; // type:func
+Clip_writeQuad = 0x80079DB8; // type:func
