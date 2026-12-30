@@ -46,6 +46,12 @@ psx-spider-man `game/replay/camera_blend.cpp` blends the eye and +0x1E4 in each 
 Record words (SM1; EE 0x18 less): distance +0x1D0, wanted yaw +0x236, drawn yaw +0x23A, which running directions are taken from.
 `Camera_steer` leaves the wall ray out in modes 0x10 and 0x11 (EE also 0x12, 0x13), so the eye can pass a boss arena's wall.
 Under 200 units from him it sets bit 0x800 of the player's first halfword, which draws him see-through.
+The targeting mode's yaw runs to a quarter turn (0x400) either way. While the stick is pushed and the yaw is past it, `Player_update` turns
+him by what is over (the other way round on a ceiling): `Player_turnTo`(player, `Player_heading`(player) + over, 0), 0x80053898 and
+0x80053A54 (EE 0x8005C878, 0x8005CA34). That turn takes 10 fields, at most 0x200 in all off a wall: end heading +0xF0C (+0xF70), step a field +0xF10
+(+0xF74), fields left +0xF14 (+0xF78). With no more fields left than the frame has, he faces the end heading at once.
+With no stick push (+0xF4D down, +0xF4E right; EE +0xFBD, +0xFBE) a standing player's turn is ended before it is applied.
+`Aim_update` takes a change of his heading off the yaw, against the heading it last saw (0x800B5390; EE 0x800C2320), so the view stays still.
 Player words: wall frame +0x8F8 (EE +0x93C), ceiling frame +0x8FC (+0x940).
 
 ## Enter Electro
