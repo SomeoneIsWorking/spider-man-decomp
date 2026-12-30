@@ -25,8 +25,28 @@ the eye >> 12 at 0x800A575C and `Quat_toMatrix` 0x8006C64C(+0x214) at 0x800A578C
 record 0x800A5758 that `View_publish` takes. `Quat_slerp` 0x8006CB24(from, to, t 0..0x1000, out) takes the
 shorter arc (it negates `from` in place when the dot is negative); `Quat_multiply` 0x8006C3CC(out, a, b).
 
-psx-spider-man `titles/spiderman1/camera_blend.cpp` blends the eye and +0x1E4 in each 60 fps in-between at
+psx-spider-man `game/replay/camera_blend.cpp` blends the eye and +0x1E4 in each 60 fps in-between at
 `Camera_buildView` and composes the replayed tick's shake on top.
+
+## Turning and following
+
+| what | SM1 | Enter Electro |
+|---|---|---|
+| `Camera_steer`: slerps toward the wanted orientation, hangs the eye off the followed point, casts one ray for walls | 0x80070368 | 0x8007C448 |
+| `Camera_follow`: mode 3, called by the boss modes too; wanted orientation from yaw and elevation | 0x80072428 | 0x8007E7BC |
+| `Camera_setYaw`(camera, yaw, fields); 0 fields turns at once; the player code calls it every tick to pull the view behind him | 0x80071054 | 0x8007D16C |
+| boss modes 0xF..0x11 (EE also 0x13) | 0x800726A8 | 0x8007EA3C |
+| wanted elevation, 4096 a turn | 0x800B5828 | 0x800C2990 |
+| orbit radius | 0x800B582C | 0x800C2994 |
+| fields left of the yaw's turn | 0x800B5B60 | 0x800C2CAC |
+| offset of the followed point | 0x800A573C | 0x800B3234 |
+| set while a camera ray is cast | 0x800B5888 | 0x800C29E8 |
+| targeting mode's pitch, yaw | 0x800B5374, 0x800B5384 | 0x800C2304, 0x800C2314 |
+
+Record words (SM1; EE 0x18 less): distance +0x1D0, wanted yaw +0x236, drawn yaw +0x23A, which running directions are taken from.
+`Camera_steer` leaves the wall ray out in modes 0x10 and 0x11 (EE also 0x12, 0x13), so the eye can pass a boss arena's wall.
+Under 200 units from him it sets bit 0x800 of the player's first halfword, which draws him see-through.
+Player words: wall frame +0x8F8 (EE +0x93C), ceiling frame +0x8FC (+0x940).
 
 ## Enter Electro
 
